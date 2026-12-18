@@ -2,10 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
@@ -36,33 +35,35 @@ class UserController extends Controller
         $data = array_keys($data);
         $data = array_fill_keys($data, '');
         $data = (object) $data;
+
         return view('admin.users-form', compact('data'));
     }
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
     {
         //
-        if(empty($request->password)){
-            $records = $request->except('_token','password');
-        }else{
+        if (empty($request->password)) {
+            $records = $request->except('_token', 'password');
+        } else {
             $records = $request->except('_token');
             $records['password'] = Hash::make($request->password);
         }
 
-        if(empty($request->id)){
+        if (empty($request->id)) {
             User::create($records);
+
             return redirect('/admin/users')->with('success', 'Berhasil menambahkan data baru!');
-        }else{
+        } else {
             $data = User::find($request->id);
             $data->update($records);
+
             return redirect()->back()->with('success', 'Berhasil mengupdate data!');
-        }  
+        }
     }
 
     /**
@@ -86,13 +87,13 @@ class UserController extends Controller
     {
         //
         $data = DB::table('users')->find($id);
-        return view('admin.users-form',compact('data'));
+
+        return view('admin.users-form', compact('data'));
     }
 
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
@@ -111,6 +112,7 @@ class UserController extends Controller
     {
         //
         User::find($id)->delete();
+
         return redirect()->back()->with('success', 'Berhasil menghapus data!');
     }
 }

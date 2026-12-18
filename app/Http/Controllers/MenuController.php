@@ -2,14 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Menu;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use App\Models\Menu;
-use Illuminate\Support\Str;
 
 class MenuController extends Controller
 {
-
     /**
      * Display a listing of the resource.
      *
@@ -23,7 +21,6 @@ class MenuController extends Controller
 
         //var_dump($posts);
         return view('admin.menus', compact('data'));
-
 
     }
 
@@ -39,24 +36,26 @@ class MenuController extends Controller
         $data = array_keys($data);
         $data = array_fill_keys($data, '');
         $data = (object) $data;
+
         return view('admin.menus-form', compact('data'));
     }
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
     {
         //
-        if(empty($request->id)){
+        if (empty($request->id)) {
             Menu::create($request->except('_token'));
+
             return redirect('/admin/menus')->with('success', 'Berhasil menambahkan data baru!');
-        }else{
+        } else {
             $data = Menu::find($request->id);
-            $data->update($request->except('_token','id'));
+            $data->update($request->except('_token', 'id'));
+
             return redirect()->back()->with('success', 'Berhasil mengupdate data!');
         }
     }
@@ -70,8 +69,9 @@ class MenuController extends Controller
     public function show($slug)
     {
         //
-        $data = DB::table('menus')->where('slug',$slug)->first();
-        return view('page',compact('data'));
+        $data = DB::table('menus')->where('slug', $slug)->first();
+
+        return view('page', compact('data'));
 
         //var_dump($data);
 
@@ -87,13 +87,13 @@ class MenuController extends Controller
     {
         //
         $data = DB::table('menus')->find($id);
-        return view('admin.menus-form',compact('data'));
+
+        return view('admin.menus-form', compact('data'));
     }
 
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
@@ -112,6 +112,7 @@ class MenuController extends Controller
     {
         //
         Menu::find($id)->delete();
+
         return redirect()->back()->with('success', 'Berhasil menghapus data!');
     }
 }

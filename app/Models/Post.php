@@ -20,7 +20,7 @@ class Post extends Model
         'published_at',
     ];
 
-     /**
+    /**
      * Boot the model.
      */
     protected static function boot()
@@ -43,7 +43,8 @@ class Post extends Model
      *
      * @return response()
      */
-    private function createSlug($title){
+    private function createSlug($title)
+    {
         if (static::whereSlug($slug = Str::slug($title))->exists()) {
             $max = static::whereTitle($title)->latest('id')->skip(1)->value('slug');
 
@@ -59,9 +60,10 @@ class Post extends Model
         return $slug;
     }
 
-    private function createMedia($html){
+    private function createMedia($html)
+    {
         preg_match('/<img.+src=[\'"](?P<src>.+?)[\'"].*>/i', $html, $image);
-        return empty($image[1])?'':$image[1];
-    }
 
+        return empty($image[1]) ? '' : $image[1];
+    }
 }

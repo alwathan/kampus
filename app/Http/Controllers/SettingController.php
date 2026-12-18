@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use App\Models\Setting;
 
 class SettingController extends Controller
 {
@@ -17,6 +17,7 @@ class SettingController extends Controller
     {
         //
         $collection = DB::select('SELECT * FROM settings ORDER BY id ASC');
+
         return view('admin.settings', compact('collection'));
     }
 
@@ -33,7 +34,6 @@ class SettingController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -66,14 +66,14 @@ class SettingController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
     {
         //
-        Setting::where('id',$id)->update($request->except('_token','_method'));
+        Setting::where('id', $id)->update($request->except('_token', '_method'));
+
         return redirect()->back()->with('success', 'Berhasil mengupdate data!');
     }
 

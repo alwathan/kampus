@@ -1,13 +1,12 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Response;
-use Illuminate\Http\Request;
-use Intervention\Image\Facades\Image;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PostController;
-use App\Models\Menu;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Facades\Route;
+use Intervention\Image\Facades\Image;
 
 /*
 |--------------------------------------------------------------------------
@@ -31,18 +30,18 @@ Route::prefix('')->group(function () {
         Route::prefix('admin')->group(function () {
             Route::get('/', [PostController::class, 'index']);
             Route::resources([
-                'posts' => PostController::class
+                'posts' => PostController::class,
             ]);
             Route::resources([
-                'menus' => App\Http\Controllers\MenuController::class
+                'menus' => App\Http\Controllers\MenuController::class,
             ]);
             Route::resources([
-                'users' => App\Http\Controllers\UserController::class
+                'users' => App\Http\Controllers\UserController::class,
             ]);
             Route::resources([
-                'settings' => App\Http\Controllers\SettingController::class
+                'settings' => App\Http\Controllers\SettingController::class,
             ]);
-            Route::post('upload_image',[PostController::class, 'uploadImage'])->name('upload');
+            Route::post('upload_image', [PostController::class, 'uploadImage'])->name('upload');
         });
     });
 
@@ -50,7 +49,7 @@ Route::prefix('')->group(function () {
     Route::get('/logout', [LoginController::class, 'logout']);
 });
 
-Route::get('/rimg/{w}/{h}/{url}', function (Request $request,$url) {
+Route::get('/rimg/{w}/{h}/{url}', function (Request $request, $url) {
     //
     $img = Image::make($request->url);
 
@@ -70,7 +69,7 @@ Route::get('/rimg/{w}/{h}/{url}', function (Request $request,$url) {
     return $response;
 })->where('url', '.*');
 
-Route::group(['middleware'=>'CustomCKFinderAuth'], function(){
+Route::group(['middleware' => 'CustomCKFinderAuth'], function () {
     Route::any('/ckfinder/connector', '\CKSource\CKFinderBridge\Controller\CKFinderController@requestAction')
         ->name('ckfinder_connector');
 
@@ -82,19 +81,18 @@ Route::group(['middleware'=>'CustomCKFinderAuth'], function(){
 });
 Route::get('/indeks/{slug}', [App\Http\Controllers\PostController::class, 'indeks']);
 
-$slugs = DB::table('menus')->where('jenis','kategori')->pluck('slug');
-foreach($slugs as $slugs_r){
+$slugs = DB::table('menus')->where('jenis', 'kategori')->pluck('slug');
+foreach ($slugs as $slugs_r) {
     $slugs_a[] = $slugs_r;
 }
-if(!empty($slugs_a)){
-    $slugs = implode('|',$slugs_a);
+if (! empty($slugs_a)) {
+    $slugs = implode('|', $slugs_a);
 }
 
 Route::get('/{slug?}', [App\Http\Controllers\PostController::class, 'indeks'])->where('slug', $slugs);
 
 Route::get('/{slug}', [App\Http\Controllers\MenuController::class, 'show']);
 Route::get('/{kategori}/{slug}', [App\Http\Controllers\PostController::class, 'show']);
-
 
 /*
 GET	/photos	index	photos.index

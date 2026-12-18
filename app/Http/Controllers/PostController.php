@@ -2,11 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use App\Models\Post;
-use Illuminate\Support\Str;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class PostController extends Controller
 {
@@ -18,7 +16,7 @@ class PostController extends Controller
     public function index()
     {
         //
-        $posts = DB::table('posts')->orderBy('id','desc')->paginate(10);
+        $posts = DB::table('posts')->orderBy('id', 'desc')->paginate(10);
 
         //var_dump($posts);
         return view('admin.posts', compact('posts'));
@@ -27,9 +25,10 @@ class PostController extends Controller
     public function indeks($kategori)
     {
         //
-        $data = DB::table('posts')->where('type',$kategori)->paginate(10);
+        $data = DB::table('posts')->where('type', $kategori)->paginate(10);
         $kategori = ucwords($kategori);
-        return view('indeks',compact('data', 'kategori'));
+
+        return view('indeks', compact('data', 'kategori'));
     }
 
     /**
@@ -44,23 +43,25 @@ class PostController extends Controller
         $data = array_keys($data);
         $data = array_fill_keys($data, '');
         $data = (object) $data;
+
         return view('admin.posts-form', compact('data'));
     }
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
     {
-        if(empty($request->id)){
+        if (empty($request->id)) {
             Post::create($request->except('_token'));
+
             return redirect('/admin/posts')->with('success', 'Berhasil menambahkan data baru!');
-        }else{
+        } else {
             $post = Post::find($request->id);
-            $post->update($request->except('_token','id'));
+            $post->update($request->except('_token', 'id'));
+
             return redirect()->back()->with('success', 'Berhasil mengupdate data!');
         }
     }
@@ -71,11 +72,12 @@ class PostController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($kategori,$slug)
+    public function show($kategori, $slug)
     {
         //
-        $data = DB::table('posts')->where('slug',$slug)->first();
-        return view('baca',compact('data'));
+        $data = DB::table('posts')->where('slug', $slug)->first();
+
+        return view('baca', compact('data'));
     }
 
     /**
@@ -88,13 +90,13 @@ class PostController extends Controller
     {
         //
         $data = DB::table('posts')->find($id);
-        return view('admin.posts-form',compact('data'));
+
+        return view('admin.posts-form', compact('data'));
     }
 
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */

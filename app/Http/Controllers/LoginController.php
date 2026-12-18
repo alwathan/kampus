@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
@@ -33,7 +33,6 @@ class LoginController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function login(Request $request)
@@ -58,14 +57,16 @@ class LoginController extends Controller
             $request->session()->regenerate();
 
             return redirect()->intended('/admin');
-            
+
         }
 
-        return back()->withErrors(['email' => 'The provided credentials do not match our records.',]);
+        return back()->withErrors(['email' => 'The provided credentials do not match our records.']);
     }
 
-    public function logout(){
+    public function logout()
+    {
         Auth::logout();
+
         return redirect('/'); // ini untuk redirect setelah logout
     }
 
@@ -94,7 +95,6 @@ class LoginController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
